@@ -85,6 +85,7 @@ FROM titanic AS class_passengers
 WHERE class_passengers.pclass = passenger.pclass
 );
 -- коррелированный подзапрос, -Подзапрос зависит от внешней строки
+-- passenger.pclass внутри подзапроса обращается за пределы внутреннего запроса, к текущей строке внешнего.
 
 SELECT * FROM titanic;
 
@@ -92,11 +93,11 @@ SELECT * FROM titanic;
 -- 7. Самые возрастные пассажиры каждого класса
 -- ============================================
 SELECT passenger_id, pclass, age
-FROM titanic AS passenger
+FROM titanic
 WHERE age = (
 SELECT MAX(age)
 FROM titanic AS class_passengers
-WHERE class_passengers.pclass = passenger.pclass
+WHERE class_passengers.pclass = titanic.pclass
 );
 
 
